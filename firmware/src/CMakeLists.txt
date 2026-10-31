@@ -1,26 +1,17 @@
 set(target "simon-game")
 
-# Use STM32Cube library
-include(stm32hal)
-use_STM32hal(G0 .)
+include(board/${BOARD}/board.cmake)
 
 set(src
   main.c
   game.c
-  board/bsp.c
-
-  stm32g0xx_it.c
-  stm32g0xx_hal_msp.c
-  
-  board/startup_stm32g030xx.s
-  board/system_stm32g0xx.c
+  syscalls.c
   )
 
 set(inc
-  board
+  ${CMAKE_CURRENT_LIST_DIR}
   )
 
-set(linker_file ${CMAKE_CURRENT_SOURCE_DIR}/board/STM32G030F6Px_FLASH.ld)
 
 add_executable(${target} ${src})
 target_include_directories(${target} PRIVATE ${inc})
@@ -31,12 +22,8 @@ target_link_libraries(${target} PRIVATE
   c
   gcc
   nosys
-  stm32hal_g0
+  board
   -Wl,--end-group
-  )
-
-target_link_options(${target} PRIVATE
-  -T${linker_file}
   )
 
 #if debug
@@ -67,6 +54,13 @@ add_custom_command(TARGET ${target}
 # Load Firmware
 add_custom_target(load
   COMMAND openocd -f interface/stlink.cfg -f target/stm32g0x.cfg -c 'program ${CMAKE_CURRENT_BINARY_DIR}/${target}.elf verify reset exit'
+  COMMENT "Loading firmware..."
+  USES_TERMINAL
+)
+
+# Load Firmware
+add_custom_target(load_py32
+  COMMAND pyocd flash --pack ${3RD_PARTY_DIR}/py32f002b/Puya.PY32F0xx_DFP.1.2.2.pack -t py32f002bx5 ${CMAKE_CURRENT_BINARY_DIR}/${target}.elf
   COMMENT "Loading firmware..."
   USES_TERMINAL
 )

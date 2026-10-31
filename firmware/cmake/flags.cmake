@@ -11,6 +11,7 @@ set(linker_flags " \
 -Wl,-Map=output.map \
 -Wl,--cref \
 -Wl,--print-memory-usage \
+-Wl,--no-warn-rwx-segments \
 ")
 
 set(compiler_flags " \

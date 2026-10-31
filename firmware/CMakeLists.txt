@@ -1,11 +1,12 @@
 cmake_minimum_required(VERSION 3.13)
 
+set(3RD_PARTY_DIR ${CMAKE_SOURCE_DIR}/3rd_party)
+
 list(APPEND CMAKE_MODULE_PATH 
   ${CMAKE_SOURCE_DIR}/cmake
-  ${CMAKE_SOURCE_DIR}/3rd_party)
+  ${3RD_PARTY_DIR})
 
 
-set(ENV{ARMGCC_DIR} "/usr/local")
 set(CMAKE_TOOLCHAIN_FILE "cmake/armgcc.cmake")
 
 # ENABLE ASM

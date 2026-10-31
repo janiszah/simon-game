@@ -23,6 +23,7 @@
 #define VICTORY_TIMEOUT       800
 
 
-void Game_task();
+void Game_init(void);
+void Game_task(void);
 
 #endif // _GAME_H

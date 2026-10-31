@@ -2,6 +2,7 @@
 #include <stdbool.h>
 
 #include "game.h"
+#include "board.h"
 
 #include "SEGGER_RTT.h"
 
@@ -192,7 +193,7 @@ void Game_task(void) {
     case STATE__SLEEP: {
       s_state = STATE__START;
       // TODO
-      Bsp_standby();
+      Board_standby();
     } break;
   } 
 }
